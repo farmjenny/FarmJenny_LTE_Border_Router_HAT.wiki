@@ -20,21 +20,26 @@ The cellular modem is useless unless a carrier's tower is in range and will let 
 
 # Prerequisites
 ## Equipment
-* Raspberry Pi 3B or 3B+
+* Farm Jenny Border Router HAT (with accessories: USB cable, stacking header)
+* Raspberry Pi 3B or 3B+ with suitable 2.5A or higher power supply
+* Compatible Cellular Modem (e.g., Nimbelink NL-SW-LTE-QBG96)
 * 16GB or larger micro-SD card
 * Ethernet cable
+* Keyboard and monitor (for the Pi)
 ## Software
 ## Other
 * Active Ethernet port with access to internet
-
-
 
 # Getting Started
 ## Step 1: Prepare the Raspberry Pi
 As explained above, we're going to prepare a base image for your Raspberry Pi using a specific distribution of Linux.  
 ### Install the Linux OS
-### Configure the Pi's Settings
-### Install Some other Stuff We'll Need
-
+### Configure the Pi's settings
+### Install Some other Stuff We'll Need Later
 ## Step 2: Install the HAT
 NOTE:  Your Farm Jenny LTE Border Router HAT came pre-programmed as an OpenThread Radio Co-Processor (RCP) for OpenThread.  If you need to reprogram this firmware, please see [Programming](https://github.com/farmjenny/FarmJenny_LTE_Border_Router_Hat/wiki/Programming-the-nRF52-Radio)
+## Step 3: Install and Test OTBR
+## Step 4: Connect using Cellular PPP
+## Step 5: Setup Automatic Connection
+## Step 6: Grab a Beer ... you deserve it!
+
