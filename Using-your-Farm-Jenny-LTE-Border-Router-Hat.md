@@ -54,9 +54,9 @@ As explained above, we're going to prepare a base image for your Raspberry Pi us
     * type "sudo raspi-config"
     * Select the Option 1 to enter a new password.  NEVER leave the default password!
     * Select option 2 and change the WIFI settings as follows:
-         i. WIFI Country = US  (this enables wifi and sets channels appropriately)
-         ii. SSID = {ssid used in the factory}
-         iii. PW = {wifi pw used in the factory}
+         * WIFI Country = US  (this enables wifi and sets channels appropriately)
+         * SSID = {ssid used in the factory}
+         * PW = {wifi pw used in the factory}
 
 6.  If you didn't connect using Wifi in step 5, plug in an Ethernet cable now and confirm the lights are flashing
 7.  Not that we're connected to the internet, update the operating system as follows:
