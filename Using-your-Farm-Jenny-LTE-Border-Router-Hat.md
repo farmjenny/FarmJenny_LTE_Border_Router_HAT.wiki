@@ -28,7 +28,10 @@ The cellular modem is useless unless a carrier's tower is in range and will let 
 * 16GB or larger micro-SD card
 * Ethernet cable
 * Keyboard and monitor (for the Pi)
+* PC/Linux/Mac with micro-SD card slot (or external reader/writer)
 ## Software
+* Raspberry Pi Imager (from https://www.raspberrypi.org/downloads/)
+* 
 ## Other
 * Active Ethernet port with access to internet
 
@@ -36,7 +39,16 @@ The cellular modem is useless unless a carrier's tower is in range and will let 
 ## Step 1: Prepare the Raspberry Pi
 As explained above, we're going to prepare a base image for your Raspberry Pi using a specific distribution of Linux.  
 ### Install the Linux OS
+1. Install the Raspberry Pi Imager utility from https://www.raspberrypi.org/downloads/
+2. Download Raspbian Stretch Lite from http://downloads.raspberrypi.org/raspbian_lite/images/raspbian_lite-2019-04-09/2019-04-08-raspbian-stretch-lite.zip
+3.  Open or select the image file using Raspberry Pi Imager
+4.  Install a blank micro-SD card -- 16GB or larger is recommended
+5.  Choose the correct SD Card in Raspberry Pi Imager
+6.  Select 'WRITE' (this will take a couple of minutes and will write and verify the image, making the card bootable)
 ### Configure the Pi's settings
+1.  Insert the SD card in your Pi.
+2.  Connect a monitor and keyboard to the Pi
+3.  Connect power to the Pi, observe the booting screen
 ### Install Some other Stuff We'll Need Later
 ## Step 2: Install the HAT
 NOTE:  Your Farm Jenny LTE Border Router HAT came pre-programmed as an OpenThread Radio Co-Processor (RCP) for OpenThread.  If you need to reprogram this firmware, please see [Programming](https://github.com/farmjenny/FarmJenny_LTE_Border_Router_Hat/wiki/Programming-the-nRF52-Radio)
