@@ -66,13 +66,10 @@ As explained above, we're going to prepare a base image for your Raspberry Pi us
          * PW = enter a valid password for this Wifi/SSID
          * NOTE:  If you do not know the SSID of your network, exit raspi-config and follow the instructions here:  https://www.raspberrypi.org/documentation/configuration/wireless/wireless-cli.md
     * Select 'Finish' to exit raspi-config
-
-
-
-6.  If you didn't connect using Wifi in step 5, plug in an Ethernet cable now and confirm the lights are flashing
+6.  If you didn't connect using Wifi in step 5, plug in an Ethernet cable now and confirm the lights are flashing.  If in doubt, type "sudo ping google.com -c 1" and confirm you get a response.  "Give me a ping, Vasili. One ping only, please."
 7.  Not that we're connected to the internet, update the operating system as follows:
-    a. type "sudo apt-get update
-    b.  ............
+    a. type "sudo apt-get update" (this figures out what needs to be updated)
+    b. type "sudo apt-get upgrade" (this actually downloads and installs the update, it may ask you for confirmation and will take awhile)
 ### Install Some other Stuff We'll Need Later
 ## Step 2: Install the HAT
 NOTE:  Your Farm Jenny LTE Border Router HAT came pre-programmed as an OpenThread Radio Co-Processor (RCP) for OpenThread.  If you need to reprogram this firmware, please see [Programming](https://github.com/farmjenny/FarmJenny_LTE_Border_Router_Hat/wiki/Programming-the-nRF52-Radio)
