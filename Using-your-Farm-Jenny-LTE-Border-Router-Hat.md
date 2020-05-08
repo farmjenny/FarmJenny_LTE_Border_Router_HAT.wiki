@@ -33,7 +33,7 @@ The cellular modem is useless unless a carrier's tower is in range and will let 
 * Raspberry Pi Imager (from https://www.raspberrypi.org/downloads/)
 * 
 ## Other
-* Active Ethernet port with access to internet
+* Active Ethernet port or Wifi Network with access to the internet
 
 # Getting Started
 ## Step 1: Prepare the Raspberry Pi
