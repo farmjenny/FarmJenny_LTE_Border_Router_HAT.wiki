@@ -22,7 +22,7 @@ The cellular modem is useless unless a carrier's tower is in range and will let 
 
 # Prerequisites
 ## Equipment
-* Farm Jenny Border Router HAT (with accessories: USB cable, stacking header)
+* Farm Jenny Border Router HAT (with accessories: USB cable, stacking header, 2.4GHz u.FL antenna)
 * Raspberry Pi 3B or 3B+ with suitable 2.5A or higher power supply
 * Compatible Cellular Modem (e.g., Nimbelink NL-SW-LTE-QBG96)
 * 16GB or larger micro-SD card
