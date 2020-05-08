@@ -48,7 +48,20 @@ As explained above, we're going to prepare a base image for your Raspberry Pi us
 ### Configure the Pi's settings
 1.  Insert the SD card in your Pi.
 2.  Connect a monitor and keyboard to the Pi
-3.  Connect power to the Pi, observe the booting screen
+3.  Connect power to the Pi, observe the booting screen.  If all goes well, you'll end up at the "raspberrypi login:".
+4.  Login with the default credentials: "pi" (enter) and "raspberry" (enter)
+5.  We'll take care of some housekeeping first (setting up regional settings, ssh interfaces, etc.) using raspi-config:
+    a. type "sudo raspi-config"
+    b. Select the Option 1 to enter a new password.  NEVER leave the default password!
+    c. Select option 2 and change the WIFI settings as follows:
+         i. WIFI Country = US  (this enables wifi and sets channels appropriately)
+         ii. SSID = {ssid used in the factory}
+         iii. PW = {wifi pw used in the factory}
+
+6.  If you didn't connect using Wifi in step 5, plug in an Ethernet cable now and confirm the lights are flashing
+7.  Not that we're connected to the internet, update the operating system as follows:
+    a. type "sudo apt-get update
+    b.  ............
 ### Install Some other Stuff We'll Need Later
 ## Step 2: Install the HAT
 NOTE:  Your Farm Jenny LTE Border Router HAT came pre-programmed as an OpenThread Radio Co-Processor (RCP) for OpenThread.  If you need to reprogram this firmware, please see [Programming](https://github.com/farmjenny/FarmJenny_LTE_Border_Router_Hat/wiki/Programming-the-nRF52-Radio)
