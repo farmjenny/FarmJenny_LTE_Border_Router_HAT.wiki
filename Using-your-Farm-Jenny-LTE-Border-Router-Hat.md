@@ -68,11 +68,19 @@ As explained above, we're going to prepare a base image for your Raspberry Pi us
     * Select 'Finish' to exit raspi-config
 6.  If you didn't connect using Wifi in step 5, plug in an Ethernet cable now and confirm the lights are flashing.  If in doubt, type "sudo ping google.com -c 1" and confirm you get a response.  "Give me a ping, Vasili. One ping only, please."
 7.  Not that we're connected to the internet, update the operating system as follows:
-    a. type "sudo apt-get update" (this figures out what needs to be updated)
-    b. type "sudo apt-get upgrade" (this actually downloads and installs the update, it may ask you for confirmation and will take awhile)
+    * type "sudo apt-get update" (this figures out what needs to be updated)
+    * type "sudo apt-get upgrade" (this actually downloads and installs the update, it may ask you for confirmation and will take awhile)
+8.  Type "sudo shutdown -h now" to powerdown the Pi.  We're really good people and wouldn't dream of plugging something in hot, right!?!
 ### Install Some other Stuff We'll Need Later
+1.  Haven't thought of anything yet, I'll get back to you. . .
 ## Step 2: Install the HAT
 NOTE:  Your Farm Jenny LTE Border Router HAT came pre-programmed as an OpenThread Radio Co-Processor (RCP) for OpenThread.  If you need to reprogram this firmware, please see [Programming](https://github.com/farmjenny/FarmJenny_LTE_Border_Router_Hat/wiki/Programming-the-nRF52-Radio)
+1.  Unplug the power cable from the Pi (we're being really careful after all)
+2.  Install the included stacking header into the HAT (from the bottom), just until the pins protrude above the top of the pass-thru housing
+3.  Install the included 2.4GHz antenna to the BLE/Thread module's u.FL port
+4.  NOTE: Don't install the cellular modem (not provided) just yet.  Patience!
+5.  Plug the HAT assembly into the 40-pin header on the Pi.  The Red light on the HAT will light immediately, followed by the Green light on the HAT.  The Green light indicates the HAT was properly detected and configured.
+6.  Login using the credentials you set up previously
 ## Step 3: Install and Test OTBR
 ## Step 4: Connect using Cellular PPP
 ## Step 5: Setup Automatic Connection
