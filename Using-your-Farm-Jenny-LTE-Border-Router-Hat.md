@@ -58,7 +58,7 @@ As explained above, we're going to prepare a base image for your Raspberry Pi us
          * Set timezone (for me it is US/Eastern)
          * Set keyboard layout (for me it is "Generic 104-key PC", then "other", then "English(US)", "The default for the keyboard layout", "No compose key")
     * Select Option 5 for interfaces:
-         * Select P2 SSH, <Yes>, <Ok> to enable SSH
+         * Select P2 SSH, /<Yes/>, /<Ok/> to enable SSH
          * Select Option 5 again, this time select P4 SPI (we'll be using it later), <Yes>, <Ok> to enable SPI
     * Select option 2 and change the WIFI settings as follows:
          * WIFI Country - select your country.  This enables the Wifi interface and sets channels accordingly.
