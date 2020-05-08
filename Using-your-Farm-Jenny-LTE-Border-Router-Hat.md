@@ -52,11 +52,22 @@ As explained above, we're going to prepare a base image for your Raspberry Pi us
 4.  Login with the default credentials: "pi" (enter) and "raspberry" (enter)
 5.  We'll take care of some housekeeping first (setting up regional settings, ssh interfaces, etc.) using raspi-config:
     * type "sudo raspi-config"
-    * Select the Option 1 to enter a new password.  NEVER leave the default password!
+    * Select Option 1 to enter a new password.  NEVER leave the default password!
+    * Select Option 4 to setup locatization (timezone, keyboard layout, etc.):
+         * Set locale (for me it is “en_US.UTF-8 UTF-8”), select the same as the default locale if prompted
+         * Set timezone (for me it is US/Eastern)
+         * Set keyboard layout (for me it is "Generic 104-key PC", then "other", then "English(US)", "The default for the keyboard layout", "No compose key")
+    * Select Option 5 for interfaces:
+         * Select P2 SSH, <Yes>, <Ok> to enable SSH
+         * Select Option 5 again, this time select P4 SPI (we'll be using it later), <Yes>, <Ok> to enable SPI
     * Select option 2 and change the WIFI settings as follows:
-         * WIFI Country = US  (this enables wifi and sets channels appropriately)
-         * SSID = {ssid used in the factory}
-         * PW = {wifi pw used in the factory}
+         * WIFI Country - select your country.  This enables the Wifi interface and sets channels accordingly.
+         * SSID = enter (exactly) the SSID for your existing Wifi network
+         * PW = enter a valid password for this Wifi/SSID
+         * NOTE:  If you do not know the SSID of your network, exit raspi-config and follow the instructions here:  https://www.raspberrypi.org/documentation/configuration/wireless/wireless-cli.md
+    * Select <Finish> to exit raspi-config
+
+
 
 6.  If you didn't connect using Wifi in step 5, plug in an Ethernet cable now and confirm the lights are flashing
 7.  Not that we're connected to the internet, update the operating system as follows:
