@@ -28,7 +28,7 @@ The cellular modem is useless unless a carrier's tower is in range and will let 
 * 16GB or larger micro-SD card
 * Ethernet cable (or Wifi)
 * Keyboard and monitor (for the Pi)
-* PC/Linux/Mac with micro-SD card slot (or external reader/writer)
+* Development workstation (PC/Linux/Mac) with a micro-SD card slot (or external reader/writer)
 ## Software
 * Raspberry Pi Imager (from https://www.raspberrypi.org/downloads/)
 * 
@@ -39,13 +39,13 @@ The cellular modem is useless unless a carrier's tower is in range and will let 
 ## Step 1: Prepare the Raspberry Pi
 As explained above, we're going to prepare a base image for your Raspberry Pi using a specific distribution of Linux.  
 ### Install the Linux OS
-1. Install the Raspberry Pi Imager utility from https://www.raspberrypi.org/downloads/
+1. On the development workstation, install the Raspberry Pi Imager utility from https://www.raspberrypi.org/downloads/
 2. Download Raspbian Stretch Lite from http://downloads.raspberrypi.org/raspbian_lite/images/raspbian_lite-2019-04-09/2019-04-08-raspbian-stretch-lite.zip
-3.  Open or select the image file using Raspberry Pi Imager
-4.  Install the micro-SD card (erase it if it has been used previously).
-5.  Choose the correct SD Card in Raspberry Pi Imager
+3.  Open or select the image file using Raspberry Pi Imager.
+4.  Insert the micro-SD card into the development workstation.
+5.  Choose the correct SD Card in Raspberry Pi Imager. If the card has been used previously, erase it.
 6.  Select 'WRITE' (this will take a couple of minutes and will write and verify the image, making the card bootable)
-### Configure the Pi's settings
+### Configure the Pi's settings:
 1.  Insert the SD card in your Pi.
 2.  Connect a monitor and keyboard to the Pi.
 3.  Connect power to the Pi, observe the booting screen.  If all goes well, you'll end up at the "raspberrypi login:".
