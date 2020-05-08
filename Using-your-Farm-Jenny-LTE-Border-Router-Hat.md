@@ -26,7 +26,7 @@ The cellular modem is useless unless a carrier's tower is in range and will let 
 * Raspberry Pi 3B or 3B+ with suitable 2.5A or higher power supply
 * Compatible Cellular Modem (e.g., Nimbelink NL-SW-LTE-QBG96)
 * 16GB or larger micro-SD card
-* Ethernet cable
+* Ethernet cable (or Wifi)
 * Keyboard and monitor (for the Pi)
 * PC/Linux/Mac with micro-SD card slot (or external reader/writer)
 ## Software
@@ -42,12 +42,12 @@ As explained above, we're going to prepare a base image for your Raspberry Pi us
 1. Install the Raspberry Pi Imager utility from https://www.raspberrypi.org/downloads/
 2. Download Raspbian Stretch Lite from http://downloads.raspberrypi.org/raspbian_lite/images/raspbian_lite-2019-04-09/2019-04-08-raspbian-stretch-lite.zip
 3.  Open or select the image file using Raspberry Pi Imager
-4.  Install a blank micro-SD card -- 16GB or larger is recommended
+4.  Install the micro-SD card (erase it if it has been used previously).
 5.  Choose the correct SD Card in Raspberry Pi Imager
 6.  Select 'WRITE' (this will take a couple of minutes and will write and verify the image, making the card bootable)
 ### Configure the Pi's settings
 1.  Insert the SD card in your Pi.
-2.  Connect a monitor and keyboard to the Pi
+2.  Connect a monitor and keyboard to the Pi.
 3.  Connect power to the Pi, observe the booting screen.  If all goes well, you'll end up at the "raspberrypi login:".
 4.  Login with the default credentials: "pi" (enter) and "raspberry" (enter)
 5.  We'll take care of some housekeeping first (setting up regional settings, ssh interfaces, etc.) using raspi-config:
@@ -67,7 +67,7 @@ As explained above, we're going to prepare a base image for your Raspberry Pi us
          * NOTE:  If you do not know the SSID of your network, exit raspi-config and follow the instructions here:  https://www.raspberrypi.org/documentation/configuration/wireless/wireless-cli.md
     * Select 'Finish' to exit raspi-config
 6.  If you didn't connect using Wifi in step 5, plug in an Ethernet cable now and confirm the lights are flashing.  If in doubt, type "sudo ping google.com -c 1" and confirm you get a response.  "Give me a ping, Vasili. One ping only, please."
-7.  Not that we're connected to the internet, update the operating system as follows:
+7.  Now that we're connected to the internet, update the operating system as follows:
     * type "sudo apt-get update" (this figures out what needs to be updated)
     * type "sudo apt-get upgrade" (this actually downloads and installs the update, it may ask you for confirmation and will take awhile)
 8.  Type "sudo shutdown -h now" to powerdown the Pi.  We're really good people and wouldn't dream of plugging something in hot, right!?!
@@ -78,11 +78,17 @@ NOTE:  Your Farm Jenny LTE Border Router HAT came pre-programmed as an OpenThrea
 1.  Unplug the power cable from the Pi (we're being really careful after all)
 2.  Install the included stacking header into the HAT (from the bottom), just until the pins protrude above the top of the pass-thru housing
 3.  Install the included 2.4GHz antenna to the BLE/Thread module's u.FL port
-4.  NOTE: Don't install the cellular modem (not provided) just yet.  Patience!
+4.  NOTE: Don't install the cellular modem just yet.  Patience!
 5.  Plug the HAT assembly into the 40-pin header on the Pi.  The Red light on the HAT will light immediately, followed by the Green light on the HAT.  The Green light indicates the HAT was properly detected and configured.
 6.  Login using the credentials you set up previously
-## Step 3: Install and Test OTBR
-## Step 4: Connect using Cellular PPP
-## Step 5: Setup Automatic Connection
-## Step 6: Grab a Beer ... you deserve it!
+## Step 3: Install and Test OTBR and Farm Jenny Software
+This section will install the the OpenThread Border Router software and configure it properly to use the Thread radio present on the HAT.  While we're at it, we'll install the utilities needed to manage the cell modem as well.
+## Step 4: Test the Border Router (while we're still connected on Wifi/Ethernet).
+1. 
+## Step 5: Connect using Cellular PPP
+NOTE:  At bootup, the Farm Jenny utility will automatically attempt a cellular connection, unless the ethernet interface is active.
+1. Disconnect the 
+2. Type "sudo reboot"
+## Step 6: Setup Automatic Connection
+## Step 7: Grab a Beer ... you deserve it!
 
