@@ -18,7 +18,7 @@ Part of the procedure below is adapted from the OpenThread [Border Router Build 
 In this example we'll be using a Nimbelink [NL-SW-LTE-QBG96](https://nimbelink.com/products/4g-lte-m-global-quectel/).  Instructions for other modems are very similar -- sometimes requiring slight modifications to the AT command scripts to properly configure and/or "dial" the modem.  We'll point out where those settings live so you can change them, if required.
 
 ## Cellular Service
-The cellular modem is useless unless a carrier's tower is in range and will let you connect.  You may choose to procure a SIM card from a local carrier (a Netowork Operator).  Alternately you may choose to purchase a "roaming" SIM from a reseller (MVNO, or Mobile _Virtual_ Netowrk Operator).  Finally, when you purchased the cellular modem, it may have come with a physical (removable) SIM card or a solder-down SIM card.
+The cellular modem is useless unless a carrier's tower is in range and will let you connect.  You may choose to procure a SIM card from a local carrier (a Network Operator).  Alternately you may choose to purchase a "roaming" SIM from a reseller (MVNO, or Mobile _Virtual_ Network Operator).  Finally, when you purchased the cellular modem, it may have come with a physical (removable) SIM card or a solder-down SIM card.
 
 # Prerequisites
 ## Equipment
