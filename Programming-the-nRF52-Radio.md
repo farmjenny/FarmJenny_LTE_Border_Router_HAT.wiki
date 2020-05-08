@@ -7,7 +7,7 @@ NOTE: The Farm Jenny LTE Border Router HAT comes pre-programmed with OpenThread 
 ## Procedure
 1. Connect the J-Link or Dev Board (Debug Out connector) to the Farm Jenny LTE Border Router HAT (J7) using the appropriate Tag-Connect cable and to your development machine (PC, MAC, Linux)
 2. Download the desired pre-built (.hex) image below:
-     * (default) [Radio Co-Processor (RCP) using SPI](https://github.com/farmjenny/FarmJenny_LTE_Border_Router_HAT/blob/master/firmware/thread_ncp_radio_spi_3000121XE.hex) 
+     * (default) [Radio Co-Processor (RCP) using SPI](https://raw.githubusercontent.com/farmjenny/FarmJenny_LTE_Border_Router_HAT/blob/master/firmware/thread_ncp_radio_spi_3000121XE.hex) 
      * Network Co-Processor (NCP) using SPI
 3. Open nRF Connect for Desktop and select the Programmer App
 4. Use the pulldown to select the connected programmer/board (check the serial number if in doubt)
