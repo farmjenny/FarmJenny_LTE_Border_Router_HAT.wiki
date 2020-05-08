@@ -51,9 +51,9 @@ As explained above, we're going to prepare a base image for your Raspberry Pi us
 3.  Connect power to the Pi, observe the booting screen.  If all goes well, you'll end up at the "raspberrypi login:".
 4.  Login with the default credentials: "pi" (enter) and "raspberry" (enter)
 5.  We'll take care of some housekeeping first (setting up regional settings, ssh interfaces, etc.) using raspi-config:
-    a. type "sudo raspi-config"
-    b. Select the Option 1 to enter a new password.  NEVER leave the default password!
-    c. Select option 2 and change the WIFI settings as follows:
+    * type "sudo raspi-config"
+    * Select the Option 1 to enter a new password.  NEVER leave the default password!
+    * Select option 2 and change the WIFI settings as follows:
          i. WIFI Country = US  (this enables wifi and sets channels appropriately)
          ii. SSID = {ssid used in the factory}
          iii. PW = {wifi pw used in the factory}
