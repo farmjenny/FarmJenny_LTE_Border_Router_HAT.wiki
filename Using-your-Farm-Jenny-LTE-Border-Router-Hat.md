@@ -26,7 +26,8 @@ The cellular modem is useless unless a carrier's tower is in range and will let 
 * Raspberry Pi 3B or 3B+ with suitable 2.5A or higher power supply
 * Compatible Cellular Modem (e.g., Nimbelink NL-SW-LTE-QBG96)
 * 16GB or larger micro-SD card
-* Ethernet cable (or Wifi)
+* Ethernet cable
+* Active Ethernet port with internet connectivity (sorry, WiFi alone won't currently work)
 * Keyboard and monitor (for the Pi)
 * Development workstation (PC/Linux/Mac) with a micro-SD card slot (or external reader/writer)
 ## Software
@@ -62,11 +63,9 @@ As explained above, we're going to prepare a base image for your Raspberry Pi us
          * Select Option 5 again, this time select P4 SPI (we'll be using it later), 'Yes', 'Ok' to enable SPI
     * Select option 2 and change the WIFI settings as follows:
          * WIFI Country - select your country.  This enables the Wifi interface and sets channels accordingly.
-         * SSID = enter (exactly) the SSID for your existing Wifi network
-         * PW = enter a valid password for this Wifi/SSID
-         * NOTE:  If you do not know the SSID of your network, exit raspi-config and follow the instructions here:  https://www.raspberrypi.org/documentation/configuration/wireless/wireless-cli.md
+         * We're not going to setup Wifi now.
     * Select 'Finish' to exit raspi-config
-6.  If you didn't connect using Wifi in step 5, plug in an Ethernet cable now and confirm the lights are flashing.  If in doubt, type "sudo ping google.com -c 1" and confirm you get a response.  "Give me a ping, Vasili. One ping only, please."
+6.  Plug in an Ethernet cable now and confirm the lights are flashing.  If in doubt, type "sudo ping google.com -c 1" and confirm you get a response.  "Give me a ping, Vasili. One ping only, please."
 7.  Now that we're connected to the internet, update the operating system as follows:
     * type "sudo apt-get update" (this figures out what needs to be updated)
     * type "sudo apt-get upgrade" (this actually downloads and installs the update, it may ask you for confirmation and will take awhile)
@@ -99,9 +98,11 @@ This section will install the the OpenThread Border Router software and configur
         * Config:NCP:SocketPath "system:/usr/bin/ot-ncp /usr/bin/spi-hdlc-adapter -- '--stdio -i /sys/class/gpio/gpio21 -r /sys/class/gpio/gpio20 /dev/spidev0.1'"
     * NOTE:  If you have programmed the Thread radio with NCP firmware (vs. the default RCP, see [Programming](https://github.com/farmjenny/FarmJenny_LTE_Border_Router_Hat/wiki/Programming-the-nRF52-Radio), use this path instead:
         * Config:NCP:SocketPath "system:/usr/bin/spi-hdlc-adapter -i /sys/class/gpio/gpio21 -r /sys/class/gpio/gpio20 /dev/spidev0.1"
-    * Reboot the Pi -- it will detect and configure the Thread radio on powerup
+    * press <ctrl>O, then enter to save the file
+    * press <ctrl>X to exit the nano editor
+    * Reboot the Pi with "sudo reboot"; It will detect and configure the Thread radio on power-up.
 
-## Step 4: Test the Border Router (while we're still connected on Wifi/Ethernet).
+## Step 4: Test the Border Router (while we're still connected on Ethernet).
 1. 
 ## Step 5: Connect using Cellular PPP
 NOTE:  At bootup, the Farm Jenny utility will automatically attempt a cellular connection, unless the ethernet interface is active.
