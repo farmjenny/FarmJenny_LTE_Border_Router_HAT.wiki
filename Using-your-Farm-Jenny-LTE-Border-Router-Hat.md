@@ -98,8 +98,8 @@ This section will install the the OpenThread Border Router software and configur
         * Config:NCP:SocketPath "system:/usr/bin/ot-ncp /usr/bin/spi-hdlc-adapter -- '--stdio -i /sys/class/gpio/gpio21 -r /sys/class/gpio/gpio20 /dev/spidev0.1'"
     * NOTE:  If you have programmed the Thread radio with NCP firmware (vs. the default RCP, see [Programming](https://github.com/farmjenny/FarmJenny_LTE_Border_Router_Hat/wiki/Programming-the-nRF52-Radio), use this path instead:
         * Config:NCP:SocketPath "system:/usr/bin/spi-hdlc-adapter -i /sys/class/gpio/gpio21 -r /sys/class/gpio/gpio20 /dev/spidev0.1"
-    * press <ctrl>O, then enter to save the file
-    * press <ctrl>X to exit the nano editor
+    * press ctrl-O, then enter to save the file
+    * press ctrl-X to exit the nano editor
     * Reboot the Pi with "sudo reboot"; It will detect and configure the Thread radio on power-up.
 
 ## Step 4: Test the Border Router (while we're still connected on Ethernet).
