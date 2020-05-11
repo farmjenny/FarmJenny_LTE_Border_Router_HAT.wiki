@@ -83,6 +83,22 @@ NOTE:  Your Farm Jenny LTE Border Router HAT came pre-programmed as an OpenThrea
 6.  Login using the credentials you set up previously
 ## Step 3: Install and Test OTBR and Farm Jenny Software
 This section will install the the OpenThread Border Router software and configure it properly to use the Thread radio present on the HAT.  While we're at it, we'll install the utilities needed to manage the cell modem as well.
+1. Install the software:
+    * Go to the home directory by typing "cd ~"
+    * Download the installer:
+    wget --backups=1 https://raw.githubusercontent.com/farmjenny/Farm_Jenny_Installer/master/installer/install.sh
+    * Change the permissions on the script to make it executable using "sudo chmod +x install.sh"
+    * Run the script using "sudo ./install.sh"
+    * This is going to take awhile as the OTBR repository will be built from scratch
+4.  We now need to tell OTBR how to find the Thread radio (it is connected by SPI instead of the usual USB):
+    * Open the configuration file for editing:  "sudo nano /etc/wpantund.conf"
+    * Comment out the existing line for the USB path:
+        * FROM: Config:NCP:SocketPath "/dev/ttyUSB0"
+        * TO:   #Config:NCP:SocketPath "/dev/ttyUSB0"
+    * Add the following line to use SPI Device 0.1, interrupt on Pi GPIO21, reset on Pi GPIO TBD:
+        * Config:NCP:SocketPath "system:/usr/bin/ot-ncp /usr/bin/spi-hdlc-adapter -- '--stdio -i /sys/class/gpio/gpio21 /dev/spidev0.1'"
+    * Reboot the Pi -- it will detect and configure the Thread radio on powerup
+
 ## Step 4: Test the Border Router (while we're still connected on Wifi/Ethernet).
 1. 
 ## Step 5: Connect using Cellular PPP
