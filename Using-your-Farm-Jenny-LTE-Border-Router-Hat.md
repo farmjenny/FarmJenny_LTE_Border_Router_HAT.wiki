@@ -54,6 +54,9 @@ As explained above, we're going to prepare a base image for your Raspberry Pi us
 5.  We'll take care of some housekeeping first (setting up regional settings, ssh interfaces, etc.) using raspi-config:
     * type "sudo raspi-config"
     * Select Option 1 to enter a new password.  NEVER leave the default password!
+    * Select option 2 and change the WIFI settings as follows:
+         * WIFI Country - select your country.  This enables the Wifi interface and sets channels accordingly.
+         * We're not going to setup Wifi now, so select <Cancel> when asked for an SSID.
     * Select Option 4 to setup locatization (timezone, keyboard layout, etc.):
          * Set locale (for me it is “en_US.UTF-8 UTF-8”), select the same as the default locale if prompted
          * Set timezone (for me it is US/Eastern)
@@ -61,17 +64,13 @@ As explained above, we're going to prepare a base image for your Raspberry Pi us
     * Select Option 5 for interfaces:
          * Select P2 SSH, 'Yes', 'Ok' to enable SSH
          * Select Option 5 again, this time select P4 SPI (we'll be using it later), 'Yes', 'Ok' to enable SPI
-    * Select option 2 and change the WIFI settings as follows:
-         * WIFI Country - select your country.  This enables the Wifi interface and sets channels accordingly.
-         * We're not going to setup Wifi now.
+
     * Select 'Finish' to exit raspi-config
 6.  Plug in an Ethernet cable now and confirm the lights are flashing.  If in doubt, type "sudo ping google.com -c 1" and confirm you get a response.  "Give me a ping, Vasili. One ping only, please."
 7.  Now that we're connected to the internet, update the operating system as follows:
     * type "sudo apt-get update" (this figures out what needs to be updated)
     * type "sudo apt-get upgrade" (this actually downloads and installs the update, it may ask you for confirmation and will take awhile)
 8.  Type "sudo shutdown -h now" to powerdown the Pi.  We're really good people and wouldn't dream of plugging something in hot, right!?!
-### Install Some other Stuff We'll Need Later
-1.  Haven't thought of anything yet, I'll get back to you. . .
 ## Step 2: Install the HAT
 NOTE:  Your Farm Jenny LTE Border Router HAT came pre-programmed as an OpenThread Radio Co-Processor (RCP) for OpenThread.  If you need to reprogram this firmware, please see [Programming](https://github.com/farmjenny/FarmJenny_LTE_Border_Router_Hat/wiki/Programming-the-nRF52-Radio)
 1.  Unplug the power cable from the Pi (we're being really careful after all)
@@ -79,7 +78,8 @@ NOTE:  Your Farm Jenny LTE Border Router HAT came pre-programmed as an OpenThrea
 3.  Install the included 2.4GHz antenna to the BLE/Thread module's u.FL port
 4.  NOTE: Don't install the cellular modem just yet.  Patience!
 5.  Plug the HAT assembly into the 40-pin header on the Pi.  The Red light on the HAT will light immediately, followed by the Green light on the HAT.  The Green light indicates the HAT was properly detected and configured.
-6.  Login using the credentials you set up previously
+6.  Login using the credentials you set up previously.
+7.  (Optional) connect to the Pi using an ssh terminal (e.g., Putty).  It will save you typing the commands below individually.  Instead you can copy/paste.
 ## Step 3: Install and Test OTBR and Farm Jenny Software
 This section will install the the OpenThread Border Router software and configure it properly to use the Thread radio present on the HAT.  While we're at it, we'll install the utilities needed to manage the cell modem as well.
 1. Install the software:
