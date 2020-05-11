@@ -86,7 +86,7 @@ This section will install the the OpenThread Border Router software and configur
 1. Install the software:
     * Go to the home directory by typing "cd ~"
     * Download the installer:
-    wget --backups=1 https://raw.githubusercontent.com/farmjenny/Farm_Jenny_Installer/master/installer/install.sh
+    "wget --backups=1 https://raw.githubusercontent.com/farmjenny/Farm_Jenny_Installer/master/installer/install.sh"
     * Change the permissions on the script to make it executable using "sudo chmod +x install.sh"
     * Run the script using "sudo ./install.sh"
     * This is going to take awhile as the OTBR repository will be built from scratch
