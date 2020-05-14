@@ -88,22 +88,11 @@ This section will install the the OpenThread Border Router software and configur
     "wget --backups=1 https://raw.githubusercontent.com/farmjenny/Farm_Jenny_Installer/master/installer/install.sh"
     * Change the permissions on the script to make it executable using "sudo chmod +x install.sh"
     * Run the script using "sudo ./install.sh"
-    * This is going to take awhile as the OTBR repository will be built from scratch
-4.  We now need to tell OTBR how to find the Thread radio (it is connected by SPI instead of the usual USB):
-    * Open the configuration file for editing:  "sudo nano /etc/wpantund.conf"
-    * Comment out the existing line for the USB path:
-        * FROM: Config:NCP:SocketPath "/dev/ttyUSB0"
-        * TO:   #Config:NCP:SocketPath "/dev/ttyUSB0"
-    * Add the following line to use RCP over SPI Device 0.1, interrupt on Pi GPIO21, reset on Pi GPIO20:
-        * Config:NCP:SocketPath "system:/usr/bin/ot-ncp /usr/bin/spi-hdlc-adapter -- '--stdio -i /sys/class/gpio/gpio21 -r /sys/class/gpio/gpio20 /dev/spidev0.1'"
-    * NOTE:  If you have programmed the Thread radio with NCP firmware (vs. the default RCP, see [Programming](https://github.com/farmjenny/FarmJenny_LTE_Border_Router_Hat/wiki/Programming-the-nRF52-Radio), use this path instead:
-        * Config:NCP:SocketPath "system:/usr/bin/spi-hdlc-adapter -i /sys/class/gpio/gpio21 -r /sys/class/gpio/gpio20 /dev/spidev0.1"
-    * press ctrl-O, then enter to save the file
-    * press ctrl-X to exit the nano editor
-    * Reboot the Pi with "sudo reboot"; It will detect and configure the Thread radio on power-up.
-
+    * This is going to take awhile as the OTBR repository will be built from scratch. . . seriously, take a walk or something!
+    * At the end, you'll be asked to reboot.
 ## Step 4: Test the Border Router (while we're still connected on Ethernet).
-1. 
+1. Log in again
+2. TBD test procedure here.
 ## Step 5: Connect using Cellular PPP
 NOTE:  At bootup, the Farm Jenny utility will automatically attempt a cellular connection, unless the ethernet interface is active.
 1. Disconnect the 
