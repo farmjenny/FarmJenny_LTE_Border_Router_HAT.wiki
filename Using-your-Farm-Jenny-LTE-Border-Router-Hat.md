@@ -32,7 +32,6 @@ The cellular modem is useless unless a carrier's tower is in range and will let 
 * Development workstation (PC/Linux/Mac) with a micro-SD card slot (or external reader/writer)
 ## Software
 * Raspberry Pi Imager (from https://www.raspberrypi.org/downloads/)
-* 
 ## Other
 * Active Ethernet port or Wifi Network with access to the internet
 
@@ -64,7 +63,7 @@ As explained above, we're going to prepare a base image for your Raspberry Pi us
     * Select Option 5 for interfaces:
          * Select P2 SSH, 'Yes', 'Ok' to enable SSH
          * Select Option 5 again, this time select P4 SPI (we'll be using it later), 'Yes', 'Ok' to enable SPI
-
+         * Select Option 5 one more time, this time select P6 Serial (in case you want to use the serial connector P1), 'Yes', 'Ok' to enable.
     * Select 'Finish' to exit raspi-config
 6.  Plug in an Ethernet cable now and confirm the lights are flashing.  If in doubt, type "sudo ping google.com -c 1" and confirm you get a response.  "Give me a ping, Vasili. One ping only, please."
 7.  Now that we're connected to the internet, update the operating system as follows:
@@ -79,7 +78,7 @@ NOTE:  Your Farm Jenny LTE Border Router HAT came pre-programmed as an OpenThrea
 4.  NOTE: Don't install the cellular modem just yet.  Patience!
 5.  Plug the HAT assembly into the 40-pin header on the Pi.  The Red light on the HAT will light immediately, followed by the Green light on the HAT.
 6.  Login using the credentials you set up previously.
-7.  (Optional) connect to the Pi using an ssh terminal (e.g., Putty).  It will save you typing the commands below individually.  Instead you can copy/paste.
+7.  (Optional) connect to the Pi using an ssh terminal (e.g., Putty) or serial connection using an adapter connected to P1.  It will save you typing the commands below individually.  Instead you can copy/paste.
 ## Step 3: Install and Test OTBR and Farm Jenny Software
 This section will install the the OpenThread Border Router software and configure it properly to use the Thread radio present on the HAT.  While we're at it, we'll install the utilities needed to manage the cell modem as well.
 1. Install the software:
