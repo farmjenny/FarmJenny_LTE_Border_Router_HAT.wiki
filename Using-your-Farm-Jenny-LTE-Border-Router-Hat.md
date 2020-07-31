@@ -110,9 +110,13 @@ Now, to the real reason you bought a Farm Jenny Cellular HAT.  Lets connnect to 
 4. Connect the cellular and GPS/GNSS (if applicable) antenna(s)
 5. Boot the pi and login
 6. Type "sudo /usr/local/bin/farmjenny/modem_on.py"  This will bring up the modem in a controlled sequence and output identifying information about your modem.  The Blue LED should illuminate indicating the modem is powered.  At this point the may not be connected to the cellular network.
-7. Now type "sudo pon" to initiate a ppp connection using the cellular modem.
-8.  ...
-
-## Step 6: Setup Automatic Connection
+7. Now type "sudo pon" to initiate a ppp connection using the cellular modem.  If all goes well, you'll see that you have been issued a local IP address by the cellular network
+8.  To test it, type "ping google.com -c 1" and you should get a response (latency on the order of 200-1000mS is typical on cellular networks).
+9.  Congratulations!  You now have a Thread Border router connected to the internet using cellular.  Any Thread devices you commission on the network will be able to access the internet.
+10.  Note: any devices connected to the BorderRouter-AP access point will also have internet access.  If you are using a low speed modem (2G, 3G, or CAT-M1, etc.), it may seem painfully slow.  Remember that all of these devices are using cellular data!  Don't get surprised by a big bill.
+10. When you're done using cellular, disconnect ppp first using "sudo poff"
+11. To powerdown the modem, type "sudo /usr/local/bin/farmjenny/modem_off.py"
+## Step 6: Setup Automatic Connection (optional)
+1.  TBD...
 ## Step 7: Grab a Beer ... you deserve it!
 
