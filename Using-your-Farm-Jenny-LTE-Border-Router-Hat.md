@@ -88,10 +88,18 @@ This section will install the the OpenThread Border Router software and configur
     * Change the permissions on the script to make it executable using "sudo chmod +x install.sh"
     * Run the script using "sudo ./install.sh"
     * This is going to take awhile as the OTBR repository will be built from scratch. . . seriously, take a walk or something!
-    * At the end, you'll be asked to reboot.
+    * At the end, you'll be asked to reboot. The script will clean up after itself but will leave a record of the install at /home/pi/farmjenny/logs useful for troubleshooting installation issues.
 ## Step 4: Test the Border Router (while we're still connected on Ethernet).
 1. Log in again
-2. TBD test procedure here.
+2. At the prompt, type "sudo ot-ctl state". If all went well, it will return "disabled" then "Done".  This confirms the otbr-agent started successfully and found the 802.15.4 radio on the HAT.
+3. Type "ifconfig" to show all the network interfaces.  You'll see a new interface wpan0, which is your Thread radio.  Also take note of the inet address for the eth0 interface (if you don't already know it).
+4. Open a web browser at the eth0 address.  The OpenThread Border Router management interface will open.  Remember, you are currently accessing this thru the wired ethernet connection.  Next, let's try this again, this time using the Access Point built into OBBR.
+5. Type "sudo shutdown -h now" to shut down the pi.
+6. Disconnect the ethernet cable
+7. Unplug/plug power to the Pi to boot
+8. Connect your development workstation (or phone) to the "BorderRouter-AP" WiFi access point using the key "12345678" (the OpenThread default)
+9. Open a new web browser at 10.42.0.1.  The OpenThread Border Router management interface should open again (this time using the WiFi/AP interface).
+10. Now is probably a good time to change the Access Point credentials used.  Edit them in the file: 
 ## Step 5: Connect using Cellular PPP
 NOTE:  At bootup, the Farm Jenny utility will automatically attempt a cellular connection, unless the ethernet interface is active.
 1. Disconnect the 
