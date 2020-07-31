@@ -99,7 +99,8 @@ This section will install the the OpenThread Border Router software and configur
 7. Unplug/plug power to the Pi to boot
 8. Connect your development workstation (or phone) to the "BorderRouter-AP" WiFi access point using the key "12345678" (the OpenThread default)
 9. Open a new web browser at 10.42.0.1.  The OpenThread Border Router management interface should open again (this time using the WiFi/AP interface).
-10. Now is probably a good time to change the Access Point credentials used.  Edit them in the file: 
+10. Now is probably a good time to change the Access Point credentials used.  The access point uses Network Manager, so you can change the setting in a number of ways. Using the graphical tool "nmtui" or the command line "nmcli".  If you just want to change the password, the command is:
+sudo nmcli c modify BorderRouter-AP wifi-sec.psk "{your new password}"
 ## Step 5: Connect using Cellular PPP
 NOTE:  At bootup, the Farm Jenny utility will automatically attempt a cellular connection, unless the ethernet interface is active.
 1. Disconnect the 
