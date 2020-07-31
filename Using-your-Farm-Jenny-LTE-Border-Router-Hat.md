@@ -79,7 +79,8 @@ NOTE:  Your Farm Jenny LTE Border Router HAT came pre-programmed as an OpenThrea
 5.  Plug the HAT assembly into the 40-pin header on the Pi.  The Red light on the HAT will light immediately, followed by the Green light on the HAT.
 6.  Login using the credentials you set up previously.
 7.  (Optional) connect to the Pi using an ssh terminal (e.g., Putty) or serial connection using an adapter connected to P1.  It will save you typing the commands below individually.  Instead you can copy/paste.
-## Step 3: Install and Test OTBR and Farm Jenny Software
+
+## Step 3: Install OTBR and Farm Jenny Software
 This section will install the the OpenThread Border Router software and configure it properly to use the Thread radio present on the HAT.  While we're at it, we'll install the utilities needed to manage the cell modem as well.
 1. Install the software:
     * Go to the home directory by typing "cd ~"
@@ -102,9 +103,14 @@ This section will install the the OpenThread Border Router software and configur
 10. Now is probably a good time to change the Access Point credentials used.  The access point uses Network Manager, so you can change the setting in a number of ways. Using the graphical tool "nmtui" or the command line "nmcli".  If you just want to change the password, the command is:
 sudo nmcli c modify BorderRouter-AP wifi-sec.psk "{your new password}"
 ## Step 5: Connect using Cellular PPP
-NOTE:  At bootup, the Farm Jenny utility will automatically attempt a cellular connection, unless the ethernet interface is active.
-1. Disconnect the 
-2. Type "sudo reboot"
+Now, to the real reason you bought a Farm Jenny Cellular HAT.  Lets connnect to the internet using cellular.
+1. Shut down the pi with "sudo shutdown -h now"
+2. Install and activate a SIM card in the modem
+3. Install the modem onto the Farm Jenny HAt
+4. Connect the cellular and GPS/GNSS (if applicable) antenna(s)
+5. Boot the pi
+6. ... 
+
 ## Step 6: Setup Automatic Connection
 ## Step 7: Grab a Beer ... you deserve it!
 
