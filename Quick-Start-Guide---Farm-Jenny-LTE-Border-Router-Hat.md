@@ -15,7 +15,7 @@ These instructions assume you are generally familiar with how cellular modems wo
 Part of the procedure below is adapted from the OpenThread [Border Router Build Procedure](https://openthread.io/guides/border-router/build).  While the same steps can, in many cases, be followed on any number of Linux Single Board Computers (SBC), we use a Raspberry Pi Model 3B/3B+ because using this platform will result in a [Thread Certified](https://www.threadgroup.org/What-is-Thread#certifiedproducts) **Component** and set you up for the least-onerous path to achieving full **Built on Thread** certification of your end product.
 
 ## Cellular Modem
-In this example we'll be using a Nimbelink [NL-SW-LTE-QBG96](https://nimbelink.com/products/4g-lte-m-global-quectel/).  Instructions for other modems are very similar -- sometimes requiring slight modifications to the AT command scripts to properly configure and/or "dial" the modem.  We'll point out where those settings live so you can change them, if required.
+Farm Jenny's software supports several modems from Nimbelink (e.g., [NL-SW-LTE-QBG96](https://nimbelink.com/products/4g-lte-m-global-quectel/) and [NL-SW-LTE-TC4NAG](https://nimbelink.com/products/4g-lte-cat-4-north-america/).  Most modems are very similar, but sometimes requiring slight modifications to the AT command scripts to properly configure and/or "dial" the modem.  If you are interested in another Nimbelink modem, please enter an [Issue](https://github.com/farmjenny/FarmJenny_LTE_Border_Router_HAT/issues) and we'll see what we can do to add it. 
 
 ## Cellular Service
 The cellular modem is useless unless a carrier's tower is in range and will let you connect.  You may choose to procure a SIM card from a local carrier (a Network Operator).  Alternately you may choose to purchase a "roaming" SIM from a reseller (MVNO, or Mobile _Virtual_ Network Operator).  Finally, when you purchased the cellular modem, it may have come with a physical (removable) SIM card or a solder-down SIM card.
@@ -92,9 +92,8 @@ This section will install the the OpenThread Border Router software and configur
     * At the end, you'll be asked to reboot. The script will clean up after itself but will leave a record of the install at /home/pi/farmjenny/logs useful for troubleshooting installation issues.
 ## Step 4: Test the Border Router (while we're still connected on Ethernet).
 1. Log in again
-2. At the prompt, type "sudo ot-ctl state". If all went well, it will return "disabled" then "Done".  This confirms the otbr-agent started successfully and found the 802.15.4 radio on the HAT.
-3. Type "ifconfig" to show all the network interfaces.  You'll see a new interface wpan0, which is your Thread radio.  Also take note of the inet address for the eth0 interface (if you don't already know it).
-4. Open a web browser at the eth0 address.  The OpenThread Border Router management interface will open.  Remember, you are currently accessing this thru the wired ethernet connection.  Next, let's try this again, this time using the Access Point built into OBBR.
+2. At the prompt, type "sudo ot-ctl state". If all went well, it will return "disabled" then "Done".  This confirms the otbr-agent started successfully and found the 802.15.4 radio on the HAT.  Typing "sudo ot-ctl rcp version" will show you that there is an nRF52840 radio attached and will list the version of OpenThread included in the radio firmware.
+4. Type "ifconfig" to list all of your network addresses and then open a web browser at the eth0 address.  The OpenThread Border Router management interface will open.  Remember, you are currently accessing this thru the wired ethernet connection.  Next, let's try this again, this time using the Access Point built into OBBR.
 5. Type "sudo shutdown -h now" to shut down the pi.
 6. Disconnect the ethernet cable
 7. Unplug/plug power to the Pi to boot
@@ -103,20 +102,18 @@ This section will install the the OpenThread Border Router software and configur
 10. Now is probably a good time to change the Access Point credentials used.  The access point uses Network Manager, so you can change the setting in a number of ways. Using the graphical tool "nmtui" or the command line "nmcli".  If you just want to change the password, the command is:
 sudo nmcli c modify BorderRouter-AP wifi-sec.psk "{your new password}"
 ## Step 5: Connect using Cellular PPP
-Now, to the real reason you bought a Farm Jenny Cellular HAT.  Lets connnect to the internet using cellular.
+Now, to the real reason you bought a Farm Jenny Cellular HAT.  Lets connect to the internet using cellular.
 1. Shut down the pi with "sudo shutdown -h now"
-2. Install and activate a SIM card in the modem
-3. Install the modem onto the Farm Jenny HAt
+2. Install an activated SIM card in the modem (for example, one from hologram.io)
+3. Install the modem onto the Farm Jenny HAT
 4. Connect the cellular and GPS/GNSS (if applicable) antenna(s)
 5. Boot the pi and login
-6. Type "sudo /usr/local/bin/farmjenny/modem_on.py"  This will bring up the modem in a controlled sequence and output identifying information about your modem.  The Blue LED should illuminate indicating the modem is powered.  At this point the may not be connected to the cellular network.
-7. Now type "sudo pon" to initiate a ppp connection using the cellular modem.  If all goes well, you'll see that you have been issued a local IP address by the cellular network
+6. Type "sudo /usr/local/bin/farmjenny/modem_on.py"  This will bring up the modem in a controlled sequence and output identifying information about your modem.  The Blue LED should illuminate indicating the modem is powered.  At this point the modem may or may not be connected to the cellular network.
+7. Now type "sudo pon" to initiate a ppp connection using the cellular modem.  If all goes well, you'll see that you have been issued a local IP address by the cellular network. For a newly-activated SIM or device, it can sometimes take up to an hour for the networks to recognize your SIM and allow a connection.
 8.  To test it, type "ping google.com -c 1" and you should get a response (latency on the order of 200-1000mS is typical on cellular networks).
 9.  Congratulations!  You now have a Thread Border router connected to the internet using cellular.  Any Thread devices you commission on the network will be able to access the internet.
 10.  Note: any devices connected to the BorderRouter-AP access point will also have internet access.  If you are using a low speed modem (2G, 3G, or CAT-M1, etc.), it may seem painfully slow.  Remember that all of these devices are using cellular data!  Don't get surprised by a big bill.
 10. When you're done using cellular, disconnect ppp first using "sudo poff"
 11. To powerdown the modem, type "sudo /usr/local/bin/farmjenny/modem_off.py"
-## Step 6: Setup Automatic Connection (optional)
-1.  TBD...
-## Step 7: Grab a Beer ... you deserve it!
+## Step 6: Grab a Beer ... you deserve it!  Please raise an issue if you have difficulties, it'll help others in the future.
 
