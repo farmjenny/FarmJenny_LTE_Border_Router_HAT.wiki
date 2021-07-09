@@ -88,7 +88,7 @@ This section will install the the OpenThread Border Router software and configur
     "wget --backups=1 https://raw.githubusercontent.com/farmjenny/Farm_Jenny_Installer/master/installer/install.sh"
     * Change the permissions on the script to make it executable using "sudo chmod +x install.sh"
     * Run the script using "sudo ./install.sh"
-    * This is going to take awhile as the OTBR repository will be built from scratch. . . seriously, take a walk or something!
+    * After confirming your system is up to date and downloading some dependencies, the script will prompt you for some information about your HAT, modem, and cellular service.  The script will also ask if you want to install the OpenThread border router software -- answer 'yes'.
     * At the end, you'll be asked to reboot. The script will clean up after itself but will leave a record of the install at /home/pi/farmjenny/logs useful for troubleshooting installation issues.
 ## Step 4: Test the Border Router (while we're still connected on Ethernet).
 1. Log in again
