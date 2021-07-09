@@ -52,15 +52,15 @@ As explained above, we're going to prepare a base image for your Raspberry Pi us
 4.  Login with the default credentials: "pi" (enter) and "raspberry" (enter)
 5.  We'll take care of some housekeeping first (setting up regional settings, ssh interfaces, etc.) using raspi-config:
     * type "sudo raspi-config"
-    * Select Option 1 to enter a new password.  NEVER leave the default password!
-    * Select option 2 and change the WIFI settings as follows:
+    * Select Option S3 to enter a new password.  NEVER leave the default password!
+    * Select option S1 and change the WIFI settings as follows:
          * WIFI Country - select your country.  This enables the Wifi interface and sets channels accordingly.
          * We're not going to setup Wifi now, so select <Cancel> when asked for an SSID.
-    * Select Option 4 to setup locatization (timezone, keyboard layout, etc.):
+    * Select Option 5 to setup locatization (timezone, keyboard layout, etc.):
          * Set locale (for me it is “en_US.UTF-8 UTF-8”), select the same as the default locale if prompted
          * Set timezone (for me it is US/Eastern)
          * Set keyboard layout (for me it is "Generic 104-key PC", then "other", then "English(US)", "The default for the keyboard layout", "No compose key")
-    * Select Option 5 for interfaces:
+    * Select Option 3 for interfaces:
          * Select P2 SSH, 'Yes', 'Ok' to enable SSH
          * Select Option 5 again, this time select P4 SPI (we'll be using it later), 'Yes', 'Ok' to enable SPI
          * Select Option 5 one more time, this time select P6 Serial (in case you want to use the serial connector P1), 'Yes', 'Ok' to enable.
