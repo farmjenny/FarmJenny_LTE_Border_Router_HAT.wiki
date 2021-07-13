@@ -40,6 +40,7 @@ The cellular modem is useless unless a carrier's tower is in range and will let 
 As explained above, we're going to prepare a base image for your Raspberry Pi using a specific distribution of Linux.  
 ### Install the Linux OS
 1. On the development workstation, install the Raspberry Pi Imager utility from https://www.raspberrypi.org/downloads/
+2. Download Raspbian Buster Lite 
 2. Download Raspbian Stretch Lite from http://downloads.raspberrypi.org/raspbian_lite/images/raspbian_lite-2019-04-09/2019-04-08-raspbian-stretch-lite.zip
 3.  Open or select the image file using Raspberry Pi Imager.
 4.  Insert the micro-SD card into the development workstation.
