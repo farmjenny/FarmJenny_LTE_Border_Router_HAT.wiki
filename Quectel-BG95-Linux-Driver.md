@@ -81,7 +81,7 @@ NOTE:  These instructions are based heavily on documentation from the Raspberry 
     Linux raspberrypi 5.10.17-v7+ #1414 SMP Fri Apr 30 13:18:35 BST 2021 armv7l GNU/Linux
     ```
 
-2. So this system is running the Raspberry Pi OS (previously Raspbian, based on Debian).  Source for this free OS is located at https://github.com/raspberrypi/linux  We're running 5.10.17, so we want the 'rpi-5.17.y' branch.  Let's put it into the folder '/usr/src'
+2. So this system is running the Raspberry Pi OS (previously Raspbian, based on Debian).  Source for this free OS is located at https://github.com/raspberrypi/linux  We're running 5.10.17, so we want the 'rpi-5.10.y' branch.  Let's put it into the folder '/usr/src'
 
     ```
     $ cd /usr/src
