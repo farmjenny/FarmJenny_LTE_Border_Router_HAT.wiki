@@ -40,9 +40,10 @@ The cellular modem is useless unless a carrier's tower is in range and will let 
 As explained above, we're going to prepare a base image for your Raspberry Pi using a specific distribution of Linux.  
 ### Install the Linux OS
 1. On the development workstation, install the Raspberry Pi Imager utility from https://www.raspberrypi.org/downloads/
-2. Download Raspbian Buster Lite 
-2. Download Raspbian Stretch Lite from http://downloads.raspberrypi.org/raspbian_lite/images/raspbian_lite-2019-04-09/2019-04-08-raspbian-stretch-lite.zip
-3.  Open or select the image file using Raspberry Pi Imager.
+2. Download the desired image.  We recommend a lite image (for best OpenThread Border Router compatibility) and have tested with the following images:
+    * Raspbian Buster Lite from http://downloads.raspberrypi.org/raspios_lite_armhf/images/raspios_lite_armhf-2021-05-28/2021-05-07-raspios-buster-armhf-lite.zip
+    * Raspbian Stretch Lite from http://downloads.raspberrypi.org/raspbian_lite/images/raspbian_lite-2019-04-09/2019-04-08-raspbian-stretch-lite.zip
+3.  Open your desired image or select the image file using Raspberry Pi Imager GUI.
 4.  Insert the micro-SD card into the development workstation.
 5.  Choose the correct SD Card in Raspberry Pi Imager. If the card has been used previously, erase it.
 6.  Select 'WRITE' (this will take a couple of minutes and will write and verify the image, making the card bootable)
