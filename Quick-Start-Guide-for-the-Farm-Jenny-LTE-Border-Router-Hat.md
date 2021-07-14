@@ -59,7 +59,7 @@ As explained above, we're going to prepare a base image for your Raspberry Pi us
     * Select Option S3 to enter a new password.  NEVER leave the default password!
     * Select option S1 and change the WIFI settings as follows:
          * WIFI Country - select your country.  This enables the Wifi interface and sets channels accordingly.
-         * We're not going to setup Wifi now, so select <Cancel> when asked for an SSID.
+         * We're not going to setup Wifi now, so select Cancel when asked for an SSID.
     * Select Option 5 to setup locatization (timezone, keyboard layout, etc.):
          * Set locale (for me it is “en_US.UTF-8 UTF-8”), select the same as the default locale if prompted
          * Set timezone (for me it is US/Eastern)
