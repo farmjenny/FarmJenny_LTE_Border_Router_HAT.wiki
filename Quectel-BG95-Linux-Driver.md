@@ -100,7 +100,7 @@ In this step, we're following the instructions from Quectel [REF1](#REF1) to mod
     ```
     static const struct usb_device_id option_ids[] = {
     #if 1 //Added by Farm Jenny LLC for BG95
-    { USB_DEVICE(0x2C7C, 0x0700) }, / Quectel BG95/BG77/BG600L-M3/BC69 /
+    { USB_DEVICE(0x2C7C, 0x0700) }, /* Quectel BG95/BG77/BG600L-M3/BC69 */
     #endif
     .....
 
