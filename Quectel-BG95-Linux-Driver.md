@@ -170,7 +170,14 @@ Note, we're just going to build one of the kernel variants used with certain Ras
     # KERNEL=kernel7l
     # make bcm2711_defconfig
     ```
-3. Build and install the kernel, modules, and Device Tree blobs; this step will take a *LONG* time depending on the Pi model in use:
+    Raspberry Pi 4 CM4 default build configuration
+    ```
+    # cd linux
+    # KERNEL=kernel8
+    # make bcm2711_defconfig
+    ```
+
+3. Build and install the kernel, modules, and Device Tree blobs; this step will take a *LONG* time depending on the Pi model in use.  On a Raspberry Pi 2/3/4, the -j4 flag splits the work between all four cores, speeding up compilation significantly.    
     ```
     # make -j4 zImage modules dtbs
     # make modules_install
@@ -178,9 +185,16 @@ Note, we're just going to build one of the kernel variants used with certain Ras
     # cp arch/arm/boot/dts/overlays/*.dtb* /boot/overlays/
     # cp arch/arm/boot/dts/overlays/README /boot/overlays/
     # cp arch/arm/boot/zImage /boot/$KERNEL.img
+    ```   
+    NOTE: If you are using a RPi4 running the 64-bit RaspberryPi OS, follow these steps instead:
+    ```    
+    $ make -j4 Image modules dtbs
+    $ make modules_install
+    $ cp arch/arm64/boot/dts/*.dtb /boot/
+    $ cp arch/arm64/boot/dts/overlays/*.dtb* /boot/overlays/
+    $ cp arch/arm64/boot/dts/overlays/README /boot/overlays/
+    $ cp arch/arm64/boot/Image /boot/$KERNEL.img
     ```
-    Note: On a Raspberry Pi 2/3/4, the -j4 flag splits the work between all four cores, speeding up compilation significantly.
-
 4. Confirm you were successful by looking at the date of your kernel files:
     ```
     # ls -l /boot/
