@@ -48,13 +48,14 @@ As explained above, we're going to prepare a base image for your Raspberry Pi us
 3.  Open your desired image or select the image file using Raspberry Pi Imager GUI.
 4.  Insert the micro-SD card into the development workstation.
 5.  Choose the correct SD Card in Raspberry Pi Imager. If the card has been used previously, erase it.
+5.5 (optional) Select the Gear icon in Imager and configure the settings as described in the next section.  This saves you the trouble of connecting a mouse and keyboard.
 6.  Select 'WRITE' (this will take a couple of minutes and will write and verify the image, making the card bootable)
 ### Configure the Pi's settings:
 1.  Insert the SD card in your Pi.
 2.  Connect a monitor and keyboard to the Pi.
 3.  Connect power to the Pi, observe the booting screen.  If all goes well, you'll end up at the "raspberrypi login:".
 4.  Login with the default credentials: "pi" (enter) and "raspberry" (enter)
-5.  We'll take care of some housekeeping first (setting up regional settings, ssh interfaces, etc.) using raspi-config:
+5.  Unless you already did so in Imager (above), take care of some housekeeping first (setting up regional settings, ssh interfaces, etc.) using raspi-config:
     * type "sudo raspi-config"
     * Select Option S3 to enter a new password.  NEVER leave the default password!
     * Select option S1 and change the WIFI settings as follows:
