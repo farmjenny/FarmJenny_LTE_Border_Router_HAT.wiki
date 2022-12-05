@@ -54,7 +54,7 @@ As explained above, we're going to prepare a base image for your Raspberry Pi us
 2.  Connect a monitor and keyboard to the Pi.
 3.  Connect power to the Pi, observe the booting screen.  If all goes well, you'll end up at the "raspberrypi login:".
 4.  Login with the default credentials: "pi" (enter) and "raspberry" (enter)
-5.  Unless you already did so in Imager (above), take care of some housekeeping first (setting up regional settings, ssh interfaces, etc.) using raspi-config:
+5.  Next, lets configure your Pi appropriately (setting up regional settings, ssh interfaces, etc.) using raspi-config:
     * type "sudo raspi-config"
     * Select Option S3 to enter a new password.  NEVER leave the default password!
     * Select option S1 and change the WIFI settings as follows:
