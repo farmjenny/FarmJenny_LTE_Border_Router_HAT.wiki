@@ -112,6 +112,7 @@ Now, to the real reason you bought a Farm Jenny Cellular HAT.  Lets connect to t
 2. Install an activated SIM card in the modem (for example, one from hologram.io)
 3. Install the modem onto the Farm Jenny HAT
 4. Connect the cellular and GPS/GNSS (if applicable) antenna(s)
+5. Install the provided USB-A to USB-micro connector between one of the Pi's USB ports and J2 on the HAT.
 5. Boot the pi and login
 6. Type "sudo /usr/local/bin/farmjenny/modem_on.py"  This will bring up the modem in a controlled sequence and output identifying information about your modem.  The Blue LED should illuminate indicating the modem is powered.  At this point the modem may or may not be connected to the cellular network.
 7. Now type "sudo pon" to initiate a ppp connection using the cellular modem.  If all goes well, you'll see that you have been issued a local IP address by the cellular network. For a newly-activated SIM or device, it can sometimes take up to an hour for the networks to recognize your SIM and allow a connection.
