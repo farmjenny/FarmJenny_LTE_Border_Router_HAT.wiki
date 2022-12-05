@@ -43,7 +43,7 @@ As explained above, we're going to prepare a base image for your Raspberry Pi us
 ### Install the Linux OS
 1. On the development workstation, install the Raspberry Pi Imager utility from https://www.raspberrypi.org/downloads/
 2. Download the desired image.  We recommend a lite image (for best OpenThread Border Router compatibility) and have tested with the following images:
-    * Raspbian Buster Lite from http://downloads.raspberrypi.org/raspios_lite_armhf/images/raspios_lite_armhf-2021-05-28/2021-05-07-raspios-buster-armhf-lite.zip
+    * Raspbian Buster Lite from http://downloads.raspberrypi.org/raspios_lite_armhf/images/raspios_lite_armhf-2020-05-28/2020-05-27-raspios-buster-lite-armhf.zip
     * Raspbian Stretch Lite from http://downloads.raspberrypi.org/raspbian_lite/images/raspbian_lite-2019-04-09/2019-04-08-raspbian-stretch-lite.zip
 3.  Open your desired image or select the image file using Raspberry Pi Imager GUI.
 4.  Insert the micro-SD card into the development workstation.
