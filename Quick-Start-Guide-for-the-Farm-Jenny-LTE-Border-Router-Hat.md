@@ -47,8 +47,7 @@ As explained above, we're going to prepare a base image for your Raspberry Pi us
     * Raspbian Stretch Lite from http://downloads.raspberrypi.org/raspbian_lite/images/raspbian_lite-2019-04-09/2019-04-08-raspbian-stretch-lite.zip
 3.  Open your desired image or select the image file using Raspberry Pi Imager GUI.
 4.  Insert the micro-SD card into the development workstation.
-5.  Choose the correct SD Card in Raspberry Pi Imager. If the card has been used previously, erase it.
-5.5 (optional) Select the Gear icon in Imager and configure the settings as described in the next section.  This saves you the trouble of connecting a mouse and keyboard.
+5.  Choose the correct SD Card in Raspberry Pi Imager. If the card has been used previously, erase it. NOTE:  While tempting, you cannot set all of the required options using the Configuration (Gear icon) in Imager.  Please wait for the next section to configure your Pi.
 6.  Select 'WRITE' (this will take a couple of minutes and will write and verify the image, making the card bootable)
 ### Configure the Pi's settings:
 1.  Insert the SD card in your Pi.
