@@ -80,9 +80,10 @@ NOTE:  Your Farm Jenny LTE Border Router HAT came pre-programmed as an OpenThrea
 2.  Install the included stacking header into the HAT (from the bottom), just until the pins protrude above the top of the pass-thru housing
 3.  Install the included 2.4GHz antenna to the BLE/Thread module's u.FL port
 4.  NOTE: Don't install the cellular modem just yet.  Patience!
-5.  Plug the HAT assembly into the 40-pin header on the Pi.  The Red light on the HAT will light immediately, followed by the Green light on the HAT.
-6.  Login using the credentials you set up previously.
-7.  (Optional) connect to the Pi using an ssh terminal (e.g., Putty) or serial connection using an adapter connected to P1.  It will save you typing the commands below individually.  Instead you can copy/paste.
+5.  Plug the HAT assembly into the 40-pin header on the Pi.  
+6.  Plug the power cable back into the Pi.  The Red light on the HAT will light immediately, followed by the Green light on the HAT.
+7.  Login using the credentials you set up previously.
+8.  (Optional) connect to the Pi using an ssh terminal (e.g., Putty) or serial connection using an adapter connected to P1.  It will save you typing the commands below individually.  Instead you can copy/paste.
 
 ## Step 3: Install OTBR and Farm Jenny Software
 This section will install the the OpenThread Border Router software and configure it properly to use the Thread radio present on the HAT.  While we're at it, we'll install the utilities needed to manage the cell modem as well.
